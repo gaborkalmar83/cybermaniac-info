@@ -105,3 +105,8 @@ table.perm th{background:var(--bg2);color:var(--text)}
   .chiplist{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.art img{display:block;width:100%;height:auto}
+.video{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;margin-top:14px}
+.video video{display:block;width:100%;height:auto}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 12px;margin-top:14px}
+.shots img{width:min(300px,70vw);height:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;flex:none}

@@ -20,7 +20,7 @@ SLUG = "cybermaniac"
 PKG = "com.kalmarium.cybermaniac"
 EMAIL = "kalmariumservices@gmail.com"
 TODAY = "2026-11-28"
-OG_IMAGE = SITE + "/assets/og.png"  # to be added later (1200x630); the reference stays in place
+OG_IMAGE = SITE + "/assets/og.jpg"
 PLAY_BASE = "https://play.google.com/store/apps/details?id=" + PKG
 
 
@@ -122,6 +122,8 @@ def jsonld():
             "installUrl": play("hero"),
             "url": SITE + "/",
             "image": OG_IMAGE,
+            "screenshot": [SITE + "/img/" + f for f, _ in SHOTS],
+            "video": {"@type": "VideoObject", "name": "CyberManiac trailer", "description": "Trailer for CyberManiac, a 3D maze chase for Android.", "thumbnailUrl": SITE + "/img/trailer-poster.jpg", "contentUrl": SITE + "/trailer.mp4", "uploadDate": "2026-11-28", "duration": "PT28S"},
             "publisher": {"@id": ORG["@id"]},
         },
         {
@@ -180,7 +182,7 @@ def header(prefix=""):
     nav = ""
     if prefix == "":
         nav = ('<nav aria-label="Page sections"><ul>'
-               '<li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li>'
+               '<li><a href="#trailer">Trailer</a></li><li><a href="#screens">Screenshots</a></li><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li>'
                '<li><a href="#chips">Rule Chips</a></li><li><a href="#controls">Controls</a></li>'
                '<li><a href="#price">Price and ads</a></li><li><a href="#faq">FAQ</a></li></ul></nav>')
     else:
@@ -259,6 +261,22 @@ MAZE_SVG = """<svg viewBox="0 0 400 400" role="img" aria-label="Illustration: a 
 </svg>"""
 
 
+SHOTS = [
+    ("shot-01.webp", "Outrun the security daemons: a droid in a lit corridor of a dark tower floor"),
+    ("shot-02.webp", "Magma Ball chip melting everything in its path"),
+    ("shot-03.webp", "Roll Up chip: the droid curls into a wrecking ball"),
+    ("shot-04.webp", "Black Hole chip swallowing daemons"),
+    ("shot-05.webp", "Blades chip: spinning blades cut through enemies"),
+    ("shot-06.webp", "Freeze chip freezing the whole floor"),
+    ("shot-07.webp", "Fog of war hides what hunts you"),
+    ("shot-08.webp", "Climb all 99 floors: an Extra Life pickup on the way to the lift"),
+]
+
+
+def shots_html():
+    return "\n".join('<img src="img/%s" width="720" height="1280" loading="lazy" alt="%s">' % (f, esc(a)) for f, a in SHOTS)
+
+
 def index_html():
     faq_html = "\n".join('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in FAQ)
     body = """<body>
@@ -282,8 +300,29 @@ def index_html():
 </ul>
 </div>
 <figure class="art">
-{maze}
+<img src="img/feature.webp" width="1024" height="500" alt="{og_alt}">
 </figure>
+</div>
+</section>
+
+<section id="trailer" aria-labelledby="trailer-h">
+<div class="wrap">
+<h2 id="trailer-h">Watch the CyberManiac trailer</h2>
+<div class="video">
+<video controls preload="none" playsinline poster="img/trailer-poster.jpg" aria-label="CyberManiac trailer">
+<source src="trailer.mp4" type="video/mp4">
+</video>
+</div>
+<p class="related-app">Trailer images are AI-generated. The screenshots below are from the game.</p>
+</div>
+</section>
+
+<section id="screens" class="band" aria-labelledby="screens-h">
+<div class="wrap">
+<h2 id="screens-h">CyberManiac screenshots</h2>
+<div class="shots">
+{shots}
+</div>
 </div>
 </section>
 
@@ -403,7 +442,7 @@ def index_html():
 </main>
 {footer}
 </body>
-</html>""".format(header=header(""), btn=play_button("hero"), btn2=play_button("bottom", lazy=True), maze=MAZE_SVG,
+</html>""".format(header=header(""), btn=play_button("hero"), btn2=play_button("bottom", lazy=True), og_alt=esc(OG_ALT), shots=shots_html(),
                    faq=faq_html, mail=EMAIL, slug=SLUG, footer=footer(""))
     ld = '<script type="application/ld+json">\n%s\n</script>' % jsonld()
     return head(TITLE, DESC, "/", extra=ld) + "\n" + body + "\n"
