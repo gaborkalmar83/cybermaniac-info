@@ -50,8 +50,8 @@ def play_button(medium, lazy=False):
 
 
 TITLE = "CyberManiac - 3D Maze Chase Game for Android"
-DESC = ("CyberManiac is a 3D top-down maze chase for Android: 99 dark sci-fi floors, security daemons, "
-        "Rule Chip upgrades and gamepad support. Free to play with ads.")
+DESC = ("Guide a chrome droid up a 99-floor sci-fi tower and outsmart security daemons. A 3D maze chase for "
+        "Android with Rule Chip upgrades and gamepad support. Free to play with ads.")
 OG_ALT = "CyberManiac title on a dark teal background with a glowing cyan maze and a chrome droid"
 
 FAQ = [
