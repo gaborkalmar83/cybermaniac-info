@@ -19,7 +19,7 @@ NAME = "CyberManiac"
 SLUG = "cybermaniac"
 PKG = "com.kalmarium.cybermaniac"
 EMAIL = "kalmariumservices@gmail.com"
-TODAY = "2026-11-28"
+TODAY = "2026-12-05"
 OG_IMAGE = SITE + "/assets/og.jpg"
 PLAY_BASE = "https://play.google.com/store/apps/details?id=" + PKG
 
@@ -50,8 +50,8 @@ def play_button(medium, lazy=False):
 
 
 TITLE = "CyberManiac - 3D Maze Chase Game for Android"
-DESC = ("Guide a chrome droid up a 99-floor sci-fi tower and outsmart security daemons. A 3D maze chase for "
-        "Android with Rule Chip upgrades and gamepad support. Free to play with ads.")
+DESC = ("Guide a chrome droid up a 99-floor sci-fi tower and outsmart security daemons. "
+        "A 3D maze chase for Android with Rule Chip upgrades. Free to play with ads.")
 OG_ALT = "CyberManiac title on a dark teal background with a glowing cyan maze and a chrome droid"
 
 FAQ = [
