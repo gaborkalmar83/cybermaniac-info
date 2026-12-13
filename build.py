@@ -21,6 +21,7 @@ PKG = "com.kalmarium.cybermaniac"
 EMAIL = "kalmariumservices@gmail.com"
 TODAY = "2026-12-05"
 OG_IMAGE = SITE + "/assets/og.jpg"
+APPSTORE = "https://apps.apple.com/app/id6846502480"
 PLAY_BASE = "https://play.google.com/store/apps/details?id=" + PKG
 
 
@@ -45,7 +46,11 @@ def play_button(medium, lazy=False):
     if LIVE:
         return ('<a class="badge" href="%s" aria-label="Get it on Google Play: %s" rel="noopener">'
                 '<img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" '
-                'style="width:200px;height:auto"%s></a>' % (link, NAME, ' loading="lazy"' if lazy else ""))
+                'style="width:200px;height:auto"%s></a>'
+                '<a class="badge badge-apple" href="%s" aria-label="Download on the App Store: %s" rel="noopener">'
+                '<img src="img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" '
+                'style="width:auto;height:60px"%s></a>'
+                % (link, NAME, ' loading="lazy"' if lazy else "", APPSTORE, NAME, ' loading="lazy"' if lazy else ""))
     return ('<a class="btn" href="%s" rel="noopener">Coming soon to Google Play</a>' % link)
 
 
@@ -236,7 +241,7 @@ def footer(prefix=""):
         s_knowdrop=sister("knowdrop"), s_tank=sister("tankageddon"), s_mahjong=sister("mahjong365"),
         s_lingua=sister("lingua"), s_bilingua=sister("bilingua"), s_prep=sister("prep4cert"),
         s_net=sister("netcheck"), s_intercom=sister("intercom"), s_crack=sister("crackafold"),
-        tm=("<p>Google Play and the Google Play logo are trademarks of Google LLC.</p>" if LIVE else ""))
+        tm=("<p>Google Play and the Google Play logo are trademarks of Google LLC. Apple and the App Store are trademarks of Apple Inc.</p>" if LIVE else ""))
 
 
 MAZE_SVG = """<svg viewBox="0 0 400 400" role="img" aria-label="Illustration: a glowing cyan maze with an amber droid, lime data bits and a coral daemon" xmlns="http://www.w3.org/2000/svg">
