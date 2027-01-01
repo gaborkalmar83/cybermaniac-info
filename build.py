@@ -155,7 +155,7 @@ def head(title, desc, path, extra="", root_prefix="", with_og=True, noindex=Fals
         h.append('<meta name="robots" content="noindex">')
     h += ['<meta name="theme-color" content="#05090b">',
           '<link rel="canonical" href="%s">' % canon,
-          '<link rel="icon" type="image/svg+xml" href="%sfavicon.svg">' % root_prefix]
+          '<link rel="icon" type="image/png" sizes="192x192" href="%sicon.png">' % root_prefix]
     if with_og:
         h += ['<meta property="og:type" content="website">',
               '<meta property="og:site_name" content="%s">' % NAME,
