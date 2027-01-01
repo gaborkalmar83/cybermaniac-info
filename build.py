@@ -54,9 +54,9 @@ def play_button(medium, lazy=False):
     return ('<a class="btn" href="%s" rel="noopener">Coming soon to Google Play</a>' % link)
 
 
-TITLE = "CyberManiac - 3D Maze Chase Game for Android"
+TITLE = "CyberManiac - 3D Maze Chase Game for Android and iPhone"
 DESC = ("Guide a chrome droid up a 99-floor sci-fi tower and outsmart security daemons. "
-        "A 3D maze chase for Android with Rule Chip upgrades. Free to play with ads.")
+        "A 3D maze chase for Android and iPhone with Rule Chip upgrades. Free to play with ads.")
 OG_ALT = "CyberManiac title on a dark teal background with a glowing cyan maze and a chrome droid"
 
 FAQ = [
@@ -113,7 +113,7 @@ def jsonld():
             "@type": ["VideoGame", "MobileApplication"],
             "@id": SITE + "/#app",
             "name": NAME,
-            "description": ("CyberManiac is a 3D top-down maze chase for Android set in a 99-floor dark sci-fi tower. "
+            "description": ("CyberManiac is a 3D top-down maze chase for Android and iPhone set in a 99-floor dark sci-fi tower. "
                             "Guide a chrome droid, collect every data bit, avoid security daemons, use Rule Chip "
                             "upgrades and find the lift. Free to play with ads and one optional purchase to remove them."),
             "operatingSystem": "Android",
@@ -128,7 +128,7 @@ def jsonld():
             "url": SITE + "/",
             "image": OG_IMAGE,
             "screenshot": [SITE + "/img/" + f for f, _ in SHOTS],
-            "video": {"@type": "VideoObject", "name": "CyberManiac trailer", "description": "Trailer for CyberManiac, a 3D maze chase for Android.", "thumbnailUrl": SITE + "/img/trailer-poster.jpg", "contentUrl": SITE + "/trailer.mp4", "uploadDate": "2026-11-28", "duration": "PT28S"},
+            "video": {"@type": "VideoObject", "name": "CyberManiac trailer", "description": "Trailer for CyberManiac, a 3D maze chase for Android and iPhone.", "thumbnailUrl": SITE + "/img/trailer-poster.jpg", "contentUrl": SITE + "/trailer.mp4", "uploadDate": "2026-11-28", "duration": "PT28S"},
             "publisher": {"@id": ORG["@id"]},
         },
         {
@@ -290,7 +290,7 @@ def index_html():
 <section class="hero" aria-labelledby="top-h">
 <div class="wrap">
 <div>
-<p class="eyebrow">Android game</p>
+<p class="eyebrow">Android and iPhone game</p>
 <h1 id="top-h">CyberManiac: <em>3D maze chase</em> through a dark 99-floor tower</h1>
 <p class="lead">Guide a chrome droid through a futuristic office tower. Collect every data bit on a floor to clear it, dodge the security daemons, then find the lift. Fog of war, breakable partitions and eight Rule Chip upgrades keep every floor tense.</p>
 <div class="cta">
